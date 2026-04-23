@@ -1,87 +1,75 @@
-# 🛒 Mini-Store (Fullstack E-commerce Application)
+<h1 align="center">🛒 Mini-Store E-Commerce Platform</h1>
 
-Полноценный интернет-магазин с ролевой моделью, корзиной и панелью администратора. Проект разработан в качестве демонстрации навыков Fullstack-разработки.
+<p align="center">
+  <i>Полноценный интернет-магазин с ролевой моделью, корзиной и панелью администратора.</i>
+  <br>
+  <i>Проект разработан в качестве демонстрации навыков Fullstack-разработки.</i>
+</p>
 
-## 🚀 Технологический стек
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white" alt="Redux" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind" />
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS" />
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="Postgres" />
+  <img src="https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
 
-**Frontend:**
-* React (TypeScript)
-* Redux Toolkit (State Management)
-* TailwindCSS (Стилизация)
-* React Router (Навигация)
-* Axios & React-Hot-Toast
-
-**Backend:**
-* NestJS (TypeScript Framework)
-* PostgreSQL (База данных)
-* Prisma (ORM)
-* JWT (Аутентификация и авторизация)
-* Docker Compose (Контейнеризация БД)
+---
 
 ## ✨ Ключевой функционал
 
-* **Аутентификация:** Регистрация и Вход с использованием JWT-токенов.
-* **Ролевая система:**
-  * `User`: Просмотр каталога, поиск, фильтрация по категориям, добавление товаров в корзину, оформление заказа.
-  * `Admin`: Секретная панель управления (добавление, редактирование, удаление товаров).
-* **Корзина:** Хранение корзины на бэкенде с привязкой к аккаунту пользователя.
-* **Умный UI:** Мгновенный пересчет стоимости, уведомления об успехе/ошибках, отзывчивый дизайн.
+- 🔐 **Аутентификация & Авторизация:** Безопасная регистрация и вход с использованием JWT-токенов.
+- 👥 **Ролевая система:**
+  - 👤 **User:** Просмотр каталога, поиск, фильтрация по категориям, добавление товаров в корзину, оформление заказа.
+  - 👑 **Admin:** Секретная панель управления (добавление, редактирование, удаление товаров).
+- 🛒 **Корзина & Заказы:** Хранение корзины на сервере с привязкой к аккаунту (данные не теряются при смене устройства).
+- ⚡ **Умный UI/UX:** Мгновенный пересчет стоимости заказа, красивые всплывающие уведомления об успехе/ошибках (`react-hot-toast`), отзывчивый дизайн.
 
 ---
 
 ## 🛠 Инструкция по запуску (Локально)
 
-### Требования
-Для запуска проекта у вас должны быть установлены:
-* Node.js (v18+)
-* Docker (для базы данных PostgreSQL)
+### Предварительные требования
+Убедитесь, что на вашем компьютере установлены:
+- [Node.js](https://nodejs.org/) (v18 или выше)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (для запуска базы данных PostgreSQL)
 
-### 1. Запуск Backend (NestJS)
+### Шаг 1: Запуск Backend (NestJS)
+
 Откройте терминал и перейдите в папку бэкенда:
 ```bash
 cd backend
 Установите зависимости:
-
-Bash
 npm install
-Настройте переменные окружения:
-
-Скопируйте файл .env.example и переименуйте его в .env.
-
-Запустите базу данных через Docker:
-
-Bash
+Настройте переменные окружения. Скопируйте файл конфигурации и укажите в нем свои данные (если требуется):
+cp .env.example .env
+Поднимите базу данных через Docker:
 docker-compose up -d
-Примените миграции Prisma для создания таблиц:
-
-Bash
+Примените миграции Prisma для создания таблиц в базе данных:
 npx prisma migrate dev
 Запустите сервер:
-
-Bash
 npm run start:dev
-Бэкенд будет доступен по адресу: http://localhost:3000
+🚀 Бэкенд будет доступен по адресу: http://localhost:3000
+Шаг 2: Запуск Frontend (React)
+Откройте новую вкладку терминала и перейдите в папку фронтенда:
 
-2. Запуск Frontend (React)
-Откройте новый терминал и перейдите в папку фронтенда:
-
-Bash
 cd frontend
 Установите зависимости:
 
-Bash
+
 npm install
 Запустите сервер разработки:
 
-Bash
 npm run dev
-Фронтенд будет доступен по адресу: http://localhost:5173
-🔐 Тестовые данные (Для проверки)
-Чтобы протестировать админ-панель, вы можете использовать следующие данные (или зарегистрировать нового пользователя и поменять ему роль в БД):
+🖥 Фронтенд будет доступен по адресу: http://localhost:5173
 
-Email: admin@G.com
-Password: adminG
+🔐 Тестовые данные для входа
+Для быстрой проверки функционала вы можете использовать заранее подготовленные аккаунты:
+Роль,Email,Пароль,Доступ
+Admin,admin@G.com,adminG,Полный доступ (управление товарами)
+User,user2@mail.com,user2026,"Базовый доступ (покупки, корзина)"
 
-user
-Email: user2@mail.com
-Password: user2026
+made by Anvar
