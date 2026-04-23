@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: ministore-db
+    environment:
+      POSTGRES_USER: AnvarAdmin
+      POSTGRES_PASSWORD: usingnamespaceSTD
+      POSTGRES_DB: ministore
+    ports:
+      - "5432:5432"
